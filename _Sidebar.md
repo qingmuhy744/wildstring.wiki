@@ -1,0 +1,17 @@
+**野弦 WildString**
+
+[使用手册首页](https://github.com/qingmuhy744/wildstring/wiki/Home)
+
+1. [概念与数据](https://github.com/qingmuhy744/wildstring/wiki/Concepts)
+2. [部署指南](https://github.com/qingmuhy744/wildstring/wiki/Deployment)
+3. [Web 使用指南](https://github.com/qingmuhy744/wildstring/wiki/Web-Guide)
+4. [曲库管理](https://github.com/qingmuhy744/wildstring/wiki/Library-Management)
+5. [Android 使用指南](https://github.com/qingmuhy744/wildstring/wiki/Android-Guide)
+6. [AI 与当前能力](https://github.com/qingmuhy744/wildstring/wiki/AI-and-Roadmap)
+7. [常见问题与验证](https://github.com/qingmuhy744/wildstring/wiki/FAQ)
+
+---
+
+[v0.1.0 下载](https://github.com/qingmuhy744/wildstring/releases/tag/v0.1.0) · [项目源码](https://github.com/qingmuhy744/wildstring)
+
+AI 连接配置已实现；找歌与 AI 歌单尚未交付。
