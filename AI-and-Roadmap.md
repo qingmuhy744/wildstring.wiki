@@ -1,62 +1,55 @@
-# AI 与当前能力：先配置连接，再区分可用功能
+# AI 原生能力与路线图：从模型配置到自然语言找歌
 
-[← 手册首页](https://github.com/qingmuhy744/wildstring/wiki/Home) · [关键词找歌和规则歌单](https://github.com/qingmuhy744/wildstring/wiki/Web-Guide) · [曲库管理](https://github.com/qingmuhy744/wildstring/wiki/Library-Management)
+[← 手册首页](https://github.com/qingmuhy744/wildstring/wiki/Home) · [Web 使用指南](https://github.com/qingmuhy744/wildstring/wiki/Web-Guide) · [曲库管理](https://github.com/qingmuhy744/wildstring/wiki/Library-Management)
 
-## 当前交付到哪一步
+## 核心设计与定位
 
-野弦的 AI 方向是自然语言找歌与生成歌单：根据真实曲库检索候选、说明依据、预览后保存，模型只操作经过服务端校验的曲目 ID。
+野弦是 AI-native 的自托管音乐播放器。核心理念是**“让 AI 围绕您真实的本地曲库展开服务”**：
+- 严格基于本地曲库元数据、收听偏好与真实音轨；
+- 所有 AI 工具操作真实曲目 ID，遵守与普通 API 相同的权限与校验机制；
+- 绝不外泄本地原音频文件，仅传递受控上下文；
+- 模型未配置或网络不可用时不阻断常规浏览与无损播放。
 
-**v0.1.0 已实现单个模型连接配置与连接测试。自然语言找歌、AI 歌单、整理 Agent、MCP、多供应商配置和模型列表发现尚未实现。** 当前搜索框是关键词检索，规则歌单是数据库条件筛选。
+## 1. 模型连接与配置
 
-未配置 AI 或模型不可用，都不影响曲库导入、浏览、基础整理和播放。
+进入 **管理中心 → 数据源与模型 → 模型连接** 或侧栏 **助手工具 → 助手设置**。
 
-## 1. 打开配置页
-
-进入 **管理 → 设置 → AI 服务**。
-
-![AI 服务设置：配置 API 地址、模型名称、API Key 和超时；截图未配置模型](https://raw.githubusercontent.com/wiki/qingmuhy744/wildstring/images/08-settings.jpg)
+![AI 服务设置：配置 API 地址、模型名称、API Key 和超时](https://raw.githubusercontent.com/wiki/qingmuhy744/wildstring/images/08-settings.jpg)
 
 | 字段 | 填什么 |
 | --- | --- |
-| API 地址 | 兼容 Chat Completions 的服务基础地址，包含供应商要求的基础路径，例如 `https://your-api.example/v1` |
-| 模型名称 | 服务支持的准确模型 ID，需要手工填写 |
-| API Key | 服务要求的密钥；本地无鉴权服务可留空 |
+| API 地址 | 兼容 OpenAI Chat Completions 协议的服务地址（如 Gemini 反代、DeepSeek 官方 API 或自建 LocalAI/Ollama） |
+| 模型名称 | 服务支持的模型 ID（例如 `gemini-1.5-pro`、`deepseek-chat` 等） |
+| API Key | 模型服务密钥（加密保存，前端界面不回显） |
+| 最大调用轮数 | 单次对话中模型工具调用的最大轮数上限（1–20 轮，默认 4 轮） |
 | 请求超时 | 1–120 秒，默认 30 秒 |
 
-地址示例只是格式占位。不要把 `/chat/completions` 完整端点当作基础地址重复填写；服务端会追加该路径。当前拒绝 URL 中夹带用户名密码、查询参数或片段。
+保存配置后点击 **测试模型连接** 即可核验连通性与可用性。
 
-若模型服务在宿主机、野弦在 Docker 中，`127.0.0.1` 指向野弦容器自己；应使用部署网络中实际可达的地址。
+## 2. 自然语言找歌与音乐助手
 
-## 2. 保存并测试
+在 Web 侧栏点击 **音乐助手**（或 Android / Mac 原生端对应入口）：
+1. **语义问答与联想**：支持自然语言描述寻找匹配歌曲（例如：“找几首节奏明快的后朋克歌曲”、“适合今晚加班听的安静器乐”）；
+2. **流式输出与会话管理**：助手回复采用 Markdown 流式逐字渲染，首轮对话后自动提炼持久化简洁标题；
+3. **歌单草案与证据审查**：AI 在推荐歌曲时会阐释入选依据与风格关联，生成候选歌单草案；用户可直接试听并一键确认存入个人歌单。
 
-1. 填写基础地址、模型与必要密钥。
-2. 点击 **保存 AI 配置**。
-3. 点击 **测试模型连接**。
-4. 成功时显示“模型响应正常”，失败时按反馈核对地址、网络、模型 ID、密钥与超时。
+## 3. 功能状态一览 (v0.8.5)
 
-测试使用**已保存**的配置；未保存改动时测试按钮不可用。保存后密钥输入框清空，表示不回显。后续留空保存会保留原密钥，只有显式勾选清除才删除。
+| 功能 | v0.8.5 状态 | 说明 |
+| --- | --- | --- |
+| 关键词及拼音模糊搜索 | 已实现 | 毫秒级 SQLite 本地索引检索 |
+| 自然语言找歌与风格联想 | 已实现 | 结合本地曲库与模型推理能力 |
+| AI 歌单草案生成与确认入库 | 已实现 | 明确解释推荐依据，用户确认后写入数据库 |
+| 多轮音乐助手流式交互 | 已实现 | 支持上下文记忆、中断恢复与自动标题生成 |
+| MCP 工具与外部协议桥接 | 已实现 | 受控只读/操作接口，防范未授权访问 |
+| 播客 Apple Podcasts 多区搜索 | 已实现 | 三区并行去重与 OPML 批量导入导出 |
+| 共享音频零引用清理预览 | 已实现 | 宽框清单明细核对，物理安全回收 |
+| Tauri + Rust 原生桌面端 | 路线图中 | 首发支持 Ubuntu 与 Windows，深度 MPRIS/SMTC 原生集成 |
 
-测试会发送一条简短 Chat Completions 请求，可能消耗少量 token；请求不携带曲库内容。**连接成功只证明该模型能返回兼容响应，不证明支持工具调用，也不表示找歌或歌单 Agent 已接通。**
+## 4. 桌面客户端路线图 (Roadmap)
 
-## 3. 密钥存放与备份
-
-连接配置保存在服务端运行目录的 `ai/.env`；Docker 对应 `/data/ai/.env`，文件权限 0600。它是服务端明文凭据文件，应随私密运行数据保护，不发布到 GitHub、不放进截图或前端 `VITE_` 变量。
-
-管理 API 不返回密钥。项目根目录的部署 `.env` 与界面保存的 AI 配置不是同一个文件；备份时需要分别确认。
-
-## 4. 功能状态一览
-
-| 功能 | v0.1.0 状态 |
-| --- | --- |
-| 关键词搜索真实曲库 | 已实现 |
-| 普通 / 规则歌单 | 已实现，规则筛选不调用模型 |
-| 单曲人工修正、差异预览 | 已实现，保存到数据库 |
-| 一个 Chat Completions 服务的连接配置 / 测试 | 已实现 |
-| 自然语言找歌、追问候选版本 | 规划，尚未实现 |
-| AI 歌单草案、依据解释与确认保存 | 规划，尚未实现 |
-| 整理 Agent、MCP、外部信息自动匹配 | 规划，尚未实现 |
-| 批量编辑、已有文件标签写回 | 规划，尚未实现 |
-
-规划不代表发布日期或验收完成。当前没有要求用户上传整份私人曲库的模型流程。
-
-参考：[AI 连接接口](https://github.com/qingmuhy744/wildstring/blob/v0.1.0/contracts/library-management.md#ai-api-连接) · [Agent 设计](https://github.com/qingmuhy744/wildstring/blob/v0.1.0/docs/decisions/0002-ai-connections-and-agent.md) · [产品范围](https://github.com/qingmuhy744/wildstring/blob/v0.1.0/docs/product/scope.md)
+野弦正在积极推进基于 **Tauri v2 + Rust** 的轻量原生桌面客户端：
+- **跨平台首发**：支持 **Ubuntu (Linux)**（.deb / AppImage）与 **Windows**（.msi / 便携版）；
+- **极低资源占用**：彻底弃用庞大 Electron，冷启动毫秒级响应，内存占用降低至数十兆；
+- **系统媒体协议原生集成**：深度绑定 Linux MPRIS 与 Windows SMTC，支持全局多媒体按键、任务栏/托盘后台常驻控制与系统锁屏通知；
+- **现代音频管线硬件直出**：采用 Rust 音频栈（cpal / rodio），探索 PipeWire / ALSA 及 WASAPI 独占输出管道，满足发烧级原音回放需求。

@@ -12,6 +12,6 @@
 
 ---
 
-[v0.1.0 下载](https://github.com/qingmuhy744/wildstring/releases/tag/v0.1.0) · [项目源码](https://github.com/qingmuhy744/wildstring)
+[v0.8.5 下载](https://github.com/qingmuhy744/wildstring/releases/tag/v0.8.5) · [项目源码](https://github.com/qingmuhy744/wildstring)
 
-AI 连接配置已实现；找歌与 AI 歌单尚未交付。
+AI 自然语言找歌、生成歌单、播客与全平台播放已全面交付。
