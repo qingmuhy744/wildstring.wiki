@@ -10,7 +10,9 @@
 | **源码构建容器** | 想从指定源码构建镜像 | 上述环境，以及构建期间的联网能力 |
 | **本地开发** | 调试后端与 React | Python 3.12、uv、Node 22.12+、npm、Git、Make |
 
-发布镜像为 `ghcr.io/qingmuhy744/wildstring:v0.1.0`，包含后端、Web 和 FFmpeg，提供 `linux/amd64` 与 `linux/arm64`。容器内置 Web，通常无需另外部署 Release 的 Web ZIP。
+服务端发布镜像包含后端、Web 和 FFmpeg，提供 `linux/amd64` 与 `linux/arm64`。容器内置 Web，通常无需另外部署 Release 的 Web ZIP。以下以已发布的 `v0.8.15` 为例；部署前请阅读[对应 Release](https://github.com/qingmuhy744/wildstring/releases/latest)，让仓库标签和镜像版本保持一致。
+
+只想安装客户端？参阅 [macOS（Homebrew／DMG）](https://github.com/qingmuhy744/wildstring/wiki/Mac-Guide)或 [Android（正式 APK）](https://github.com/qingmuhy744/wildstring/wiki/Android-Guide)。客户端不包含服务器，仍需已有的服务地址和账号。
 
 ## A. 使用已发布镜像
 
@@ -21,7 +23,7 @@
 ```sh
 git clone https://github.com/qingmuhy744/wildstring.git
 cd wildstring
-git checkout v0.1.0
+git checkout v0.8.15
 make env
 ```
 
@@ -32,7 +34,7 @@ make env
 将已有键改为自己的值，避免重复定义：
 
 ```dotenv
-WILDSTRING_IMAGE=ghcr.io/qingmuhy744/wildstring:v0.1.0
+WILDSTRING_IMAGE=ghcr.io/qingmuhy744/wildstring:v0.8.15
 WILDSTRING_MUSIC_DIR=/absolute/path/to/your/music
 WILDSTRING_PORT=18780
 WILDSTRING_COOKIE_SECURE=false
@@ -108,9 +110,9 @@ flowchart LR
 2. 若反向代理运行在**同一宿主机**，上游可用 `http://127.0.0.1:18780`；若代理也在容器中，应配置双方可达的容器网络，上游不能直接使用代理容器自己的回环地址。
 3. 向野弦转发网页、`/api/`、认证 Cookie 和媒体 Range 请求，保持对外地址一致。TLS 证书需由客户端系统信任。
 4. 将 `.env` 中的 `WILDSTRING_COOKIE_SECURE=true`，执行 `make docker-pull`（发布镜像）或 `make docker-up`（源码构建）重建服务配置。
-5. 通过实际 HTTPS 地址重新登录，再在 Android 填入同一服务地址。
+5. 通过实际 HTTPS 地址重新登录，再在客户端填入同一服务地址。
 
-反向代理、证书、域名解析和防火墙需由部署者配置，仓库没有一键公网部署。Android 正式版要求可信 HTTPS；没有跳过证书校验的开关。先确认本机登录可用，再排查外部入口。
+反向代理、证书、域名解析和防火墙需由部署者配置，仓库没有一键公网部署。客户端默认使用可信 HTTPS，没有跳过 TLS 证书校验的开关；受信任局域网中的 HTTP 需按客户端提示显式确认风险。先确认本机登录可用，再排查外部入口。
 
 ## 数据持久化、停止、更新与备份
 
@@ -163,4 +165,4 @@ make browser-install
 make ci
 ```
 
-开发模式提供 API `/docs`，容器生产模式关闭开发文档。更详细说明见[开发文档](https://github.com/qingmuhy744/wildstring/blob/v0.1.0/docs/development.md)与[发布流程](https://github.com/qingmuhy744/wildstring/blob/v0.1.0/docs/releasing.md)。
+开发模式提供 API `/docs`，容器生产模式关闭开发文档。更详细说明见[开发文档](https://github.com/qingmuhy744/wildstring/blob/main/docs/development.md)与[发布流程](https://github.com/qingmuhy744/wildstring/blob/main/docs/releasing.md)。
