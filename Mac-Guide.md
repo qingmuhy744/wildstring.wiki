@@ -9,10 +9,11 @@
 已安装 [Homebrew](https://brew.sh/) 后，在终端执行：
 
 ```sh
+brew tap qingmuhy744/tap
 brew install --cask qingmuhy744/tap/wildstring
 ```
 
-首次执行会自动添加个人 Tap `qingmuhy744/tap`，它对应的 GitHub 仓库为 [`qingmuhy744/homebrew-tap`](https://github.com/qingmuhy744/homebrew-tap)。安装后从「应用程序」打开 **WildString**。
+先显式添加个人 Tap `qingmuhy744/tap`，再使用完整名称安装，兼容需要预先添加第三方 Tap 的 Homebrew 版本。它对应的 GitHub 仓库为 [`qingmuhy744/homebrew-tap`](https://github.com/qingmuhy744/homebrew-tap)。安装后从「应用程序」打开 **WildString**。
 
 ### 升级
 
